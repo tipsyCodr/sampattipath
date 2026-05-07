@@ -1,0 +1,133 @@
+<script lang='ts'>
+    import GuestLayout from "@/layouts/GuestLayout.svelte";
+    import { Link } from "@inertiajs/svelte";
+
+
+    const products = [
+        {
+            href: '/product/health',
+            icon: '/assets/images/icons/health.png',
+            title: 'Health',
+            subtitle: 'Solutions',
+        },
+        {
+            href: '/product/savings',
+            icon: '/assets/images/icons/savings.png',
+            title: 'Savings',
+            subtitle: 'Solutions',
+        },
+        {
+            href: '/product/protection',
+            icon: '/assets/images/icons/protection.png',
+            title: 'Protection',
+            subtitle: 'Solutions',
+        },
+        {
+            href: '/product/retirement',
+            icon: '/assets/images/icons/retirement.png',
+            title: 'Retirement',
+            subtitle: 'Solutions',
+        },
+        {
+            href: '/product/shubh',
+            icon: '/assets/images/icons/shubh.png',
+            title: 'Shubh',
+            subtitle: 'Solutions',
+        },
+        {
+            href: '/product/wealth',
+            icon: '/assets/images/icons/wealth.png',
+            title: 'Wealth',
+            subtitle: 'Solutions',
+        },
+    ];
+</script>
+<GuestLayout>
+
+ <!-- Solutions Highlight -->
+        <section
+            class="py-32  bg-neutral-50 relative border-b border-neutral-100"
+        >
+            <div class="container mx-auto px-4 z-10 relative">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h2
+                            class="text-xl md:text-2xl font-bold bg-linear-to-r to-red-700 from-blue-700 bg-clip-text text-transparent"
+                        >
+                            Calculate your life and health insurance premium in
+                            just few steps
+                        </h2>
+                    </div>
+                    <style>
+                        .card {
+                            position: relative;
+                            border-radius: 12px;
+                            background: white;
+                            padding: 16px 28px;
+                            text-align: center;
+                            box-shadow: 0 4px 6px rgba(18, 128, 201, 0.4);
+                            transition: all 0.3s ease;
+                            z-index: 1;
+                        }
+
+                        /* Gradient border */
+                        .card::before {
+                            content: '';
+                            position: absolute;
+                            inset: 0;
+                            padding: 2px; /* border thickness */
+                            border-radius: 12px;
+                            background: linear-gradient(
+                                to top,
+                                #1280c9,
+                                #d62049
+                            );
+
+                            /* Trick to show only border */
+                            -webkit-mask:
+                                linear-gradient(#fff 0 0) content-box,
+                                linear-gradient(#fff 0 0);
+                            -webkit-mask-composite: xor;
+                            mask-composite: exclude;
+
+                            opacity: 0;
+                            transition: opacity 0.3s ease;
+                        }
+
+                        /* Show border on hover */
+                        .card:hover::before {
+                            opacity: 1;
+                        }
+
+                        /* Background tint on hover */
+                        .card:hover {
+                            background: linear-gradient(to top, #dbeafe, white);
+                        }
+
+                        /* Use CSS variables for theme */
+                        :root {
+                            --accent-blue: #3b82f6;
+                            --accent-red: #ef4444;
+                        }
+                    </style>
+                    <div class="flex flex-wrap gap-12 justify-center w-full">
+                        {#each products as product (product.icon)}
+                            <Link href={product.href} class="card">
+                                <img
+                                    src={product.icon}
+                                    class="size-8 mb-3 mx-auto"
+                                    alt={product.title}
+                                />
+                                <p
+                                    class="text-xs font-normal text-neutral-800 leading-tight"
+                                >
+                                    {product.title}<br />
+                                    <span>{product.subtitle}</span>
+                                </p>
+                            </Link>
+                        {/each}
+                    </div>
+                </div>
+            </div>
+        </section>  
+</GuestLayout>

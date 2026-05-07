@@ -1,0 +1,20 @@
+
+> build
+> vite build
+
+6:17:40 PM [vite-plugin-svelte] no Svelte config found at D:/Herd/shriassociates - using default configuration.
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+[plugin @laravel/vite-plugin-wayfinder] Types generated for actions, routes, form variants
+transforming...
+[32m✓[39m 4865 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mpublic/build/[22m[32mmanifest.json            [39m[1m[2m  0.20 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+[2mpublic/build/[22m[35massets/app-CAP2MraR.css  [39m[1m[2m105.05 kB[22m[1m[22m[2m │ gzip:  16.89 kB[22m
+[2mpublic/build/[22m[36massets/app-N77fwbvW.js   [39m[1m[33m558.92 kB[39m[22m[2m │ gzip: 170.21 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 16.85s[39m
