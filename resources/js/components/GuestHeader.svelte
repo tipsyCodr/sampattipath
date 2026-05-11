@@ -85,9 +85,20 @@
 <header
     class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100"
 >
-    <div class="w-full px-4 py-3 md:py-4 flex items-center justify-start relative ">
+    <div
+        class="w-full px-4 py-3 md:py-4 flex items-center justify-between relative"
+    >
+        <!-- Mobile Logo -->
+        <Link href="/" class="md:hidden flex items-center" onclick={closeMenu}>
+            <img
+                src="/assets/images/sampatiPathLogo.png"
+                alt="sampatti logo"
+                class="h-12 w-auto"
+            />
+        </Link>
+
         <button
-            class="md:hidden p-2 text-neutral-600 z-50"
+            class="md:hidden p-2 text-neutral-600 z-50 ml-auto"
             onclick={toggleMenu}
             aria-label="Toggle menu"
         >
@@ -124,7 +135,7 @@
         </button>
 
         <nav
-            class="hidden w-full md:flex  flex  justify-between items-center gap-12 font-medium "
+            class="hidden w-full md:flex flex justify-between items-center gap-12 font-medium"
         >
             <Link
                 href="/"
@@ -194,48 +205,45 @@
             </Link>
         </nav>
         {#if isCallNowOpen}
+            <div
+                class="hidden md:block absolute top-26 right-0 md:right-0 bg-[#1B4332] p-0.5 rounded-2xl shadow-lg z-50"
+            >
+                <!-- टॉप एरो (Tooltip Arrow) -->
+                <div
+                    class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#1B4332]"
+                ></div>
 
-    <div
-        class="absolute top-26 right-0 md:right-0 bg-[#1B4332] p-0.5 rounded-2xl shadow-lg z-50"
-    >
-        <!-- टॉप एरो (Tooltip Arrow) -->
-        <div
-            class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#1B4332]"
-        ></div>
-        
-        <!-- कंटेंट बॉक्स - Background Light (#F8F9FA) -->
-        <div
-            class="relative text-center bg-[#F8F9FA] text-[#212529] rounded-[14px] px-8 py-2 text-sm"
-        >
-            <div>
-                <!-- क्लोज बटन -->
-                <button
-                    title="close"
-                    aria-label="close"
-                    class="absolute top-1 right-0 -translate-x-1/2 bg-white rounded-full cursor-pointer text-gray-400 hover:text-[#1B4332] transition-colors"
-                    onclick={closeCallNow}
+                <!-- कंटेंट बॉक्स - Background Light (#F8F9FA) -->
+                <div
+                    class="relative text-center bg-[#F8F9FA] text-[#212529] rounded-[14px] px-8 py-2 text-sm"
                 >
-                    <X class="w-4 h-4 font-bold" />
-                </button>
+                    <div>
+                        <!-- क्लोज बटन -->
+                        <button
+                            title="close"
+                            aria-label="close"
+                            class="absolute top-1 right-0 -translate-x-1/2 bg-white rounded-full cursor-pointer text-gray-400 hover:text-[#1B4332] transition-colors"
+                            onclick={closeCallNow}
+                        >
+                            <X class="w-4 h-4 font-bold" />
+                        </button>
+                    </div>
+
+                    <!-- "Call Now to Buy" - Primary Deep Green में -->
+                    <span class="font-black text-[#1B4332] block mb-0.5">
+                        Call Now to Buy
+                    </span>
+
+                    <!-- फोन नंबर - Secondary Gold (#A67C00) में -->
+                    <Link
+                        class="text-[#A67C00] text-lg font-bold hover:underline"
+                        onclick={callNow}
+                    >
+                        +91 79874 07633
+                    </Link>
+                </div>
             </div>
-
-            <!-- "Call Now to Buy" - Primary Deep Green में -->
-            <span
-                class="font-black text-[#1B4332] block mb-0.5"
-            >
-                Call Now to Buy
-            </span>
-
-            <!-- फोन नंबर - Secondary Gold (#A67C00) में -->
-            <Link
-                class="text-[#A67C00] text-lg font-bold hover:underline"
-                onclick={callNow}
-            >
-                 +91 79874 07633
-            </Link>
-        </div>
-    </div>
-{/if}
+        {/if}
     </div>
 
     {#if isProductMenuOpen}
@@ -276,50 +284,61 @@
 
     {#if isMenuOpen}
         <div
-            class="fixed inset-0 bg-white z-40 h-screen md:hidden pt-28 pb-8 px-12 sm:px-6 flex flex-col gap-6 overflow-y-auto shadow"
+             class="fixed top-0 left-0 w-[280px] max-w-[85%] bg-white z-40 h-screen md:hidden pt-6 pb-8 px-6 flex flex-col gap-5 overflow-y-auto shadow-2xl border-r border-neutral-200"
             transition:fade={{ duration: 200 }}
         >
+
+        <div class="flex items-center justify-between pb-4 border-b border-neutral-200">
+    <Link href="/" onclick={closeMenu}>
+        <img
+            src="/assets/images/sampatiPathLogo.png"
+            alt="sampatti logo"
+            class="h-12 w-auto"
+        />
+    </Link>
+
+    <button
+        class="p-2 text-neutral-600"
+        onclick={closeMenu}
+        aria-label="Close menu"
+    >
+        <X class="w-5 h-5" />
+    </button>
+</div>
             <Link
                 href="/"
-                class="text-2xl font-normal text-neutral-800"
+                class="text-base font-medium text-neutral-800"
                 onclick={closeMenu}>Home</Link
             >
             <Link
                 href="/about"
-                class="text-2xl font-normal text-neutral-800"
+                class="text-base font-medium text-neutral-800"
                 onclick={closeMenu}>About us</Link
             >
             <div class="space-y-4">
-                <p
-                    class="text-xs font-normal uppercase tracking-widest text-neutral-400"
-                >
+                <p class="text-base font-medium text-neutral-800">
                     Our Products
                 </p>
                 <hr class="  border-neutral-200" />
 
-                <div class="grid grid-cols-3 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-3 pl-2">
                     {#each products as product (product.title)}
-                        <div
-                            class="hover:bg-linear-to-t hover:from-blue-700 hover:to-red-700 transition rounded-2xl"
+                        <Link
+                            href={product.href}
+                            class="flex items-center gap-3 py-2 px-3 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-100 hover:text-[#A67C00] transition-all"
+                            onclick={closeMenu}
                         >
-                            <Link
-                                href={product.href}
-                                class="block text-center m-0.5 bg-white p-4 rounded-xl transition-all border border-neutral-200 shadow-sm hover:border-red-100  hover:bg-linear-to-t from-blue-100 to-white"
-                                onclick={closeProductMenu}
-                            >
-                                <img
-                                    src={product.icon}
-                                    class="size-8 mb-3 mx-auto transition-all"
-                                    alt={product.title}
-                                />
-                                <p
-                                    class="text-xs font-normal text-neutral-800 leading-tight"
-                                >
-                                    {product.title} <br />
-                                    <span>{product.subtitle}</span>
-                                </p>
-                            </Link>
-                        </div>
+                            <img
+                                src={product.icon}
+                                class="w-5 h-5 object-contain"
+                                alt={product.title}
+                            />
+
+                            <span>
+                                {product.title}
+                                {product.subtitle}
+                            </span>
+                        </Link>
                     {/each}
                 </div>
             </div>
@@ -327,17 +346,17 @@
 
             <Link
                 href="/news"
-                class="text-2xl font-normal text-neutral-800"
+                class="text-base font-medium text-neutral-800"
                 onclick={closeMenu}>News & Events</Link
             >
             <Link
                 href="/gallery"
-                class="text-2xl font-normal text-neutral-800"
+                class="text-base font-medium text-neutral-800"
                 onclick={closeMenu}>Gallery</Link
             >
             <Link
                 href="/contact"
-                class="text-2xl font-normal text-neutral-800"
+                class="text-base font-medium text-neutral-800"
                 onclick={closeMenu}>Contact Us</Link
             >
         </div>
