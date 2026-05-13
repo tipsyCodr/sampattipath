@@ -91,23 +91,8 @@
                                 class="size-3 group-hover:translate-x-1 transition-transform duration-300"
                             />
                             <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
-                                >Protection Solutions</span
-                            >
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            href="/product/savings"
-                            class="text-sm text-neutral-400 hover:text-[#A67C00] transition-all duration-300 flex items-center gap-2 group"
-                        >
-                            <ArrowRight
-                                class="size-3 group-hover:translate-x-1 transition-transform duration-300"
-                            />
-                            <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
-                                >Savings Solutions</span
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
+                                >Life Insurance</span
                             >
                         </Link>
                     </li>
@@ -121,8 +106,38 @@
                                 class="size-3 group-hover:translate-x-1 transition-transform duration-300"
                             />
                             <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
-                                >Health Solutions</span
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
+                                >Health Insurance</span
+                            >
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link
+                            href="/product/protection"
+                            class="text-sm text-neutral-400 hover:text-[#A67C00] transition-all duration-300 flex items-center gap-2 group"
+                        >
+                            <ArrowRight
+                                class="size-3 group-hover:translate-x-1 transition-transform duration-300"
+                            />
+                            <span
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
+                                >Term Insurance</span
+                            >
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link
+                            href="/product/health"
+                            class="text-sm text-neutral-400 hover:text-[#A67C00] transition-all duration-300 flex items-center gap-2 group"
+                        >
+                            <ArrowRight
+                                class="size-3 group-hover:translate-x-1 transition-transform duration-300"
+                            />
+                            <span
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
+                                >General Insurance</span
                             >
                         </Link>
                     </li>
@@ -136,8 +151,8 @@
                                 class="size-3 group-hover:translate-x-1 transition-transform duration-300"
                             />
                             <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
-                                >Wealth Solutions</span
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
+                                >Mutual Funds</span
                             >
                         </Link>
                     </li>
@@ -151,23 +166,8 @@
                                 class="size-3 group-hover:translate-x-1 transition-transform duration-300"
                             />
                             <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
+                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block uppercase"
                                 >Retirement Solutions</span
-                            >
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            href="/product/shubh"
-                            class="text-sm text-neutral-400 hover:text-[#A67C00] transition-all duration-300 flex items-center gap-2 group"
-                        >
-                            <ArrowRight
-                                class="size-3 group-hover:translate-x-1 transition-transform duration-300"
-                            />
-                            <span
-                                class="group-hover:translate-x-0.5 transition-transform duration-300 inline-block"
-                                >Shubh Solutions</span
                             >
                         </Link>
                     </li>
