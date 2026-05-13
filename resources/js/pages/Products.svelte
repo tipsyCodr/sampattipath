@@ -89,7 +89,7 @@
 
             <!-- Products Grid -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 mb-16">
-                {#each products as product, index (product.icon)}
+                {#each products as product, index (product.title)}
                     <div 
                         class="group"
                         transition:fly={{ y: 30, delay: index * 60, duration: 500 }}
