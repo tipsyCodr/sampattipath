@@ -172,6 +172,49 @@
             subtitle: 'Solutions',
         },
     ];
+
+    const mainServices = [
+        {
+            title: 'LIFE INSURANCE',
+            desc: "Secure your family's future with comprehensive life cover and wealth accumulation plans from Tata AIA.",
+            icon: Shield,
+            href: '/product/protection',
+            features: ['High Coverage', 'Tax Benefits', 'Legacy Planning'],
+            delay: 0
+        },
+        {
+            title: 'HEALTH INSURANCE',
+            desc: 'Comprehensive medical coverage ensuring the best healthcare for you and your loved ones with top partners.',
+            icon: Heart,
+            href: '/product/health',
+            features: ['Cashless Treatment', 'Family Floater', 'Critical Illness'],
+            delay: 100
+        },
+        {
+            title: 'TERM INSURANCE',
+            desc: 'Pure protection plans providing high life cover at extremely affordable premiums for total peace of mind.',
+            icon: Shield,
+            href: '/product/protection',
+            features: ['Low Premium', 'High Death Benefit', 'Rider Options'],
+            delay: 200
+        },
+        {
+            title: 'GENERAL INSURANCE',
+            desc: 'Protect your valuable assets including vehicles, home, and travel with our trusted general insurance plans.',
+            icon: HeartPulse,
+            href: '/product/health',
+            features: ['Motor Insurance', 'Travel Cover', 'Home Protection'],
+            delay: 300
+        },
+        {
+            title: 'MUTUAL FUNDS',
+            desc: 'Expertly managed investment solutions and SIPs to help grow your wealth over the long term through disciplined investing.',
+            icon: TrendingUp,
+            href: '/product/wealth',
+            features: ['Expert Management', 'Diversified Portfolio', 'SIP/Lumpsum'],
+            delay: 400
+        }
+    ];
     function handleSubmit() {
         form.post('/quote-request', {
             onSuccess: () => {
@@ -933,246 +976,90 @@
                 <div
                     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12"
                 >
-                    <!-- CARD 1 -->
-                    <div
-                        class="group"
-                        transition:fly={{ y: 40, duration: 600 }}
-                    >
-                        <Card
-                            class="relative p-[1px] rounded-3xl
-            bg-gradient-to-br from-white/40 to-white/10
-            backdrop-blur-xl border border-white/20
-            shadow-[0_10px_40px_rgba(0,0,0,0.2)]
-            hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)]
-            transition-all duration-500 hover:-translate-y-3"
+                    {#each mainServices as service}
+                        <!-- CARD -->
+                        <div
+                            class="group"
+                            transition:fly={{ y: 40, duration: 600, delay: service.delay }}
                         >
-                            <!-- Glass Inner -->
-                            <div
-                                class="rounded-3xl bg-white/70 backdrop-blur-xl p-6 h-full relative"
+                            <Card
+                                class="relative p-[1px] rounded-3xl
+                bg-gradient-to-br from-white/40 to-white/10
+                backdrop-blur-xl border border-white/20
+                shadow-[0_10px_40px_rgba(0,0,0,0.2)]
+                hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)]
+                transition-all duration-500 hover:-translate-y-3"
                             >
-                                <!-- Neumorphism inner effect -->
+                                <!-- Glass Inner -->
                                 <div
-                                    class="absolute inset-0 rounded-3xl pointer-events-none"
-                                    style="box-shadow:
-                    inset 6px 6px 14px rgba(0,0,0,0.08),
-                    inset -6px -6px 14px rgba(255,255,255,0.7);"
-                                ></div>
-
-                                <CardHeader class="relative z-10">
-                                    <div class="mb-6 flex justify-center">
-                                        <div
-                                            class="w-16 h-16 rounded-2xl flex items-center justify-center
-                            bg-white/40 backdrop-blur-md
-                            shadow-[4px_4px_12px_rgba(0,0,0,0.2),_-4px_-4px_12px_rgba(255,255,255,0.7)]
-                            group-hover:scale-110 transition"
-                                        >
-                                            <Shield
-                                                class="text-[#A67C00]"
-                                                size={32}
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <CardTitle
-                                        class="text-xl font-bold text-center text-neutral-900 group-hover:text-[#A67C00] transition"
-                                    >
-                                        Life Protection
-                                    </CardTitle>
-
-                                    <CardDescription
-                                        class="text-center text-neutral-600 mt-2"
-                                    >
-                                        Term and wealth combination plans for
-                                        complete financial security.
-                                    </CardDescription>
-                                </CardHeader>
-
-                                <CardContent class="relative z-10 mt-4">
-                                    <ul
-                                        class="space-y-3 text-sm text-neutral-700"
-                                    >
-                                        <li class="flex gap-2 items-center">
-                                            <span
-                                                class="w-2 h-2 rounded-full bg-[#A67C00]"
-                                            ></span>
-                                            High Coverage Term Plans
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span
-                                                class="w-2 h-2 rounded-full bg-[#A67C00]"
-                                            ></span>
-                                            Critical Illness Solutions
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span
-                                                class="w-2 h-2 rounded-full bg-[#A67C00]"
-                                            ></span>
-                                            Retirement Planning
-                                        </li>
-                                    </ul>
-
+                                    class="rounded-3xl bg-white/70 backdrop-blur-xl p-6 h-full relative"
+                                >
+                                    <!-- Neumorphism inner effect -->
                                     <div
-                                        class="mt-6 pt-4 border-t border-white/30 text-center"
-                                    >
-                                        <a
-                                            href="/product/protection"
-                                            class="inline-flex items-center gap-2 text-sm font-semibold text-[#A67C00] hover:gap-3 transition"
-                                        >
-                                            Learn More <ArrowRight size={16} />
-                                        </a>
-                                    </div>
-                                </CardContent>
-                            </div>
-                        </Card>
-                    </div>
+                                        class="absolute inset-0 rounded-3xl pointer-events-none"
+                                        style="box-shadow:
+                        inset 6px 6px 14px rgba(0,0,0,0.08),
+                        inset -6px -6px 14px rgba(255,255,255,0.7);"
+                                    ></div>
 
-                    <!-- CARD 2 -->
-                    <div
-                        class="group"
-                        transition:fly={{ y: 40, duration: 600, delay: 150 }}
-                    >
-                        <Card
-                            class="relative p-[1px] rounded-3xl bg-gradient-to-br from-white/40 to-white/10 backdrop-blur-xl border border-white/20 shadow-[0_10px_40px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] transition-all duration-500 hover:-translate-y-3"
-                        >
-                            <div
-                                class="rounded-3xl bg-white/70 backdrop-blur-xl p-6 h-full relative"
-                            >
-                                <div
-                                    class="absolute inset-0 rounded-3xl pointer-events-none"
-                                    style="box-shadow:
-                    inset 6px 6px 14px rgba(0,0,0,0.08),
-                    inset -6px -6px 14px rgba(255,255,255,0.7);"
-                                ></div>
-
-                                <CardHeader class="relative z-10">
-                                    <div class="mb-6 flex justify-center">
-                                        <div
-                                            class="w-16 h-16 rounded-2xl flex items-center justify-center bg-white/40 backdrop-blur-md shadow-md group-hover:scale-110 transition"
-                                        >
-                                            <Heart
-                                                class="text-[#A67C00]"
-                                                size={32}
-                                            />
+                                    <CardHeader class="relative z-10">
+                                        <div class="mb-6 flex justify-center">
+                                            <div
+                                                class="w-16 h-16 rounded-2xl flex items-center justify-center
+                                bg-white/40 backdrop-blur-md
+                                shadow-[4px_4px_12px_rgba(0,0,0,0.2),_-4px_-4px_12px_rgba(255,255,255,0.7)]
+                                group-hover:scale-110 transition"
+                                            >
+                                                <svelte:component
+                                                    this={service.icon}
+                                                    class="text-[#A67C00]"
+                                                    size={32}
+                                                />
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <CardTitle
-                                        class="text-xl font-bold text-center group-hover:text-[#A67C00]"
-                                    >
-                                        General Health
-                                    </CardTitle>
-
-                                    <CardDescription
-                                        class="text-center text-neutral-600 mt-2"
-                                    >
-                                        Comprehensive health coverage for your
-                                        family.
-                                    </CardDescription>
-                                </CardHeader>
-
-                                <CardContent class="relative z-10 mt-4">
-                                    <ul
-                                        class="space-y-3 text-sm text-neutral-700"
-                                    >
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Vehicle Insurance
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Travel Plans
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Wellness Benefits
-                                        </li>
-                                    </ul>
-
-                                    <div
-                                        class="mt-6 pt-4 border-t border-white/30 text-center"
-                                    >
-                                        <a
-                                            href="/product/health"
-                                            class="inline-flex items-center gap-2 text-[#A67C00] font-semibold"
+                                        <CardTitle
+                                            class="text-xl font-bold text-center text-neutral-900 group-hover:text-[#A67C00] transition uppercase"
                                         >
-                                            Learn More <ArrowRight size={16} />
-                                        </a>
-                                    </div>
-                                </CardContent>
-                            </div>
-                        </Card>
-                    </div>
+                                            {service.title}
+                                        </CardTitle>
 
-                    <!-- CARD 3 -->
-                    <div
-                        class="group"
-                        transition:fly={{ y: 40, duration: 600, delay: 300 }}
-                    >
-                        <Card
-                            class="relative p-[1px] rounded-3xl bg-gradient-to-br from-white/40 to-white/10 backdrop-blur-xl border border-white/20 shadow-[0_10px_40px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] transition-all duration-500 hover:-translate-y-3"
-                        >
-                            <div
-                                class="rounded-3xl bg-white/70 backdrop-blur-xl p-6 h-full relative"
-                            >
-                                <div
-                                    class="absolute inset-0 rounded-3xl pointer-events-none"
-                                    style="box-shadow:
-                    inset 6px 6px 14px rgba(0,0,0,0.08),
-                    inset -6px -6px 14px rgba(255,255,255,0.7);"
-                                ></div>
+                                        <CardDescription
+                                            class="text-center text-neutral-600 mt-2 text-sm leading-relaxed"
+                                        >
+                                            {service.desc}
+                                        </CardDescription>
+                                    </CardHeader>
 
-                                <CardHeader class="relative z-10">
-                                    <div class="mb-6 flex justify-center">
+                                    <CardContent class="relative z-10 mt-4">
+                                        <ul
+                                            class="space-y-3 text-sm text-neutral-700"
+                                        >
+                                            {#each service.features as feature}
+                                                <li class="flex gap-2 items-center">
+                                                    <span
+                                                        class="w-2 h-2 rounded-full bg-[#A67C00]"
+                                                    ></span>
+                                                    {feature}
+                                                </li>
+                                            {/each}
+                                        </ul>
+
                                         <div
-                                            class="w-16 h-16 rounded-2xl flex items-center justify-center bg-white/40 backdrop-blur-md shadow-md group-hover:scale-110 transition"
+                                            class="mt-6 pt-4 border-t border-white/30 text-center"
                                         >
-                                            <TrendingUp
-                                                class="text-[#A67C00]"
-                                                size={32}
-                                            />
+                                            <a
+                                                href={service.href}
+                                                class="inline-flex items-center gap-2 text-sm font-semibold text-[#A67C00] hover:gap-3 transition"
+                                            >
+                                                Learn More <ArrowRight size={16} />
+                                            </a>
                                         </div>
-                                    </div>
-
-                                    <CardTitle
-                                        class="text-xl font-bold text-center group-hover:text-[#A67C00]"
-                                    >
-                                        Wealth Growth
-                                    </CardTitle>
-
-                                    <CardDescription
-                                        class="text-center text-neutral-600 mt-2"
-                                    >
-                                        Secure long-term investment and wealth
-                                        strategies.
-                                    </CardDescription>
-                                </CardHeader>
-
-                                <CardContent class="relative z-10 mt-4">
-                                    <ul
-                                        class="space-y-3 text-sm text-neutral-700"
-                                    >
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Mutual Funds
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Advisory
-                                        </li>
-                                        <li class="flex gap-2 items-center">
-                                            <span class="dot"></span> Returns Planning
-                                        </li>
-                                    </ul>
-
-                                    <div
-                                        class="mt-6 pt-4 border-t border-white/30 text-center"
-                                    >
-                                        <a
-                                            href="/product/wealth"
-                                            class="inline-flex items-center gap-2 text-[#A67C00] font-semibold"
-                                        >
-                                            Learn More <ArrowRight size={16} />
-                                        </a>
-                                    </div>
-                                </CardContent>
-                            </div>
-                        </Card>
-                    </div>
+                                    </CardContent>
+                                </div>
+                            </Card>
+                        </div>
+                    {/each}
                 </div>
             </div>
         </section>
