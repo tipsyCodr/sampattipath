@@ -9,4 +9,4 @@
 </script>
 
 <!-- import this public/assets/images/logo.svg -->
-<img src="/assets/images/logo.svg" alt="Logo" class={className} {...rest} />
+<img src="/assets/images/sampatiPathLogo.png" alt="Logo" class={className} {...rest} />
